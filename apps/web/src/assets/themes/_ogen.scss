@@ -1,0 +1,22 @@
+.uix-theme[data-design='ogen'][data-theme='dark'] {
+  --ink: var(--gen-color-text);
+  --muted: var(--gen-color-text-muted);
+  --line: var(--gen-color-border);
+  --edge: var(--gen-color-border-subtle);
+  --paper: var(--gen-color-surface);
+  --panel: var(--gen-color-surface-sheet);
+  --field: var(--gen-color-input);
+  --hover: var(--gen-color-hover);
+  --teal: var(--gen-color-accent);
+  --selected-surface: color-mix(in srgb, var(--gen-color-accent) 15%, var(--gen-color-surface));
+  --accent: var(--gen-color-accent);
+  --shadow: var(--gen-shadow-sm);
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--gen-background-app);
+  font-family: var(--gen-font-body);
+  font-synthesis: none;
+  accent-color: var(--accent);
+  scrollbar-color: var(--gen-color-text-dim) var(--gen-color-surface);
+}

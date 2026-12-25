@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TEST_PG_BIN: /usr/lib/postgresql/16/bin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: docker compose config --quiet
+      - run: sh -n cryptotracer.sh
+      - run: npm ci
+      - run: node_modules/.bin/gen-vue doctor apps/web
+      - name: Install browser and database test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-16 unzip
+          npx playwright install --with-deps chromium firefox
+          test -x "$TEST_PG_BIN/initdb"
+      - run: npm test
+      - name: Check distribution from the tested build
+        run: |
+          node scripts/prepare-release.ts
+          cd dist/release
+          sha256sum --check SHA256SUMS
+          unzip -tq gen-cryptotracer-*.zip
+          cp ../../docs/release-notes.md .
+      - name: Transfer the tested files to the release job
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distribution
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 1
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distribution
+          path: dist/release
+      - name: Create an unpublished release for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist/release
+          sha256sum --check SHA256SUMS
+          unzip -tq "gen-cryptotracer-$GITHUB_REF_NAME.zip"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag --title "GEN CryptoTracer $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            "gen-cryptotracer-$GITHUB_REF_NAME.zip" demo.html SHA256SUMS

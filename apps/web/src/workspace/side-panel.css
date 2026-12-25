@@ -1,0 +1,100 @@
+.workspace-header-slot { display: contents; }
+.side-panel {
+  container: side-panel / inline-size;
+  height: 100%; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; border-radius: inherit;
+}
+.side-panel .investigation-heading {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px;
+  min-height: 48px; padding: 5px 10px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.investigation-heading .pane-icon { width: 24px; color: var(--accent); }
+.investigation-heading .pane-subject { min-width: 0; }
+.investigation-heading h2 {
+  margin: 0; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere;
+}
+.pane-subject h2:focus-visible { width: fit-content; max-width: 100%; outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.investigation-heading .pane-subject small {
+  display: block; font-size: 11px; line-height: 1.35; color: var(--muted);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.pane-controls { display: flex; align-items: center; gap: 1px; }
+.pane-return { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px; color: var(--accent); font-size: 11px; }
+.pane-controls .icon-btn { width: 30px; height: 32px; border-radius: 4px; }
+.pane-controls .arrow-back { transform: rotate(180deg); }
+.pane-controls button:disabled { opacity: .35; }
+.side-panel .pane-body:focus-visible { outline-offset: -3px; }
+.inspection-panel .pane-body { scroll-padding-block-start: 40px; }
+.panel-sections, .record-index {
+  display: flex; align-items: stretch; gap: 2px; flex: none;
+  padding-inline: 8px; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.profile-nav, .record-index { position: sticky; inset-block-start: 0; z-index: 2; }
+.panel-sections button, .record-index a {
+  display: grid; place-items: center; flex: 1; min-width: 0; min-height: 35px;
+  padding: 3px; border-radius: 0; border-bottom: 2px solid transparent;
+  white-space: normal; overflow-wrap: anywhere; color: var(--muted); font: inherit; font-size: 12px;
+}
+.panel-sections :is([aria-selected=true], [aria-current=page]), .record-index [aria-current=location] {
+  color: var(--ink); border-color: var(--accent); font-weight: 650;
+}
+.panel-sections button:hover, .record-index a:hover { color: var(--ink); background: var(--hover); }
+.panel-sections button:focus-visible, .record-index a:focus-visible { outline-offset: -3px; }
+.record-index { margin-inline: -14px; }
+.record-index a { color: var(--accent); text-decoration: none; }
+.record-heading { margin: 16px 0 6px; font-size: 14px; }
+.dock .evidence-content, .dock .pair-sheet { padding-top: 0; }
+.evidence-top strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.evidence-content .layer-memberships { margin-inline: 0; }
+.evidence-content .evidence-comparison {
+  display: grid; gap: 2px; margin-block: 6px; justify-items: start;
+}
+.evidence-comparison :is(button.primary, button.secondary) {
+  height: auto; min-height: 32px; max-width: 100%; text-align: start; justify-content: start; gap: 6px;
+  padding: 4px 2px; border: 0; border-radius: 3px; background: transparent; color: var(--accent);
+}
+.evidence-comparison button:hover { text-decoration: underline; }
+.proof-vote { display: grid; gap: 3px; }
+@container side-panel (max-width: 345px) {
+  .side-panel .investigation-heading { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .investigation-heading .pane-icon { display: none; }
+  .pane-controls .icon-btn { width: 28px; }
+}
+
+.inspection-action {
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
+  color: var(--muted); border-radius: 5px;
+}
+.inspection-action:hover:not(:disabled), .inspection-action:focus-visible { color: var(--ink); background: var(--hover); }
+.inspection-action:focus-visible, .bookmark-swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.priority-action[aria-pressed='true'] { color: var(--accent); background: var(--selected-surface); }
+.node-visibility[aria-pressed='true'] { color: var(--accent); background: var(--selected-surface); }
+.node-hidden-note {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  color: var(--accent); background: var(--selected-surface); border-radius: 5px; padding: 5px 7px;
+}
+.node-hidden-note span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.node-hidden-note .profile-link { flex: none; }
+.node-hidden-note span .profile-link { display: block; min-height: 24px; }
+.bookmark-control { display: inline-flex; align-items: center; flex: none; }
+.bookmark-star[aria-pressed='true'], .bookmark-readonly { color: var(--bookmark-color); }
+.bookmark-star[aria-pressed='true'] svg, .bookmark-readonly svg { fill: currentColor; stroke: color-mix(in srgb, currentColor 60%, var(--ink)); }
+.bookmark-palette-toggle { width: 19px; margin-inline-start: -3px; }
+.bookmark-palette-toggle[aria-expanded='true'] { color: var(--ink); background: var(--hover); }
+.bookmark-palette, .node-action-status {
+  position: absolute; inset: calc(100% + 3px) 5px auto auto; z-index: 4; width: max-content;
+  max-width: calc(100% - 10px); padding: 9px; border: 1px solid var(--line); border-radius: 7px;
+  color: var(--ink); background: var(--paper); box-shadow: var(--gen-shadow-sm);
+}
+.node-action-status { pointer-events: none; font-size: 12px; }
+.bookmark-palette-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 12px; }
+.bookmark-palette-heading span { font-size: 11px; color: var(--muted); }
+.bookmark-swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.bookmark-swatch {
+  display: grid; place-items: center; position: relative; width: 26px; height: 28px;
+  border-radius: 5px; isolation: isolate; color: #172032;
+}
+.bookmark-swatch::before { content: ''; position: absolute; inset: 4px; background: var(--swatch); border-radius: 4px; z-index: -1; }
+.bookmark-swatch:is(:hover,[aria-pressed='true']) { box-shadow: inset 0 0 0 1px var(--muted); }

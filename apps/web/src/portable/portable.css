@@ -1,0 +1,11 @@
+.archive-open{height:100dvh;display:grid;place-items:center;padding:24px;color:var(--text);background:var(--bg)}
+.archive-open section {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: min(100%, 38rem);
+  text-align: center;
+}
+.archive-open .language-control { justify-self: end; }
+.archive-open label { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.archive-verification{margin-inline-start:auto}.detail-list dd code{overflow-wrap:anywhere}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>CryptoTracer · Start / Démarrer</title>
+  <link rel="icon" href="apps/web/public/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: dark; font: 100%/1.55 system-ui, sans-serif; background: #0c1521; color: #f0f6fc }
+    body { margin: auto; padding: 1.4rem clamp(1rem, 5vw, 3.5rem) 4rem; max-width: 66rem }
+    header, .row, .command, .brand { display: flex; align-items: center; gap: .75rem; justify-content: space-between }
+    header { margin-bottom: clamp(2rem, 6vw, 4rem) }
+    .brand { gap: .5rem; font-size: 1.2rem; letter-spacing: -.05em }
+    .brand span { color: #71beff }
+    h1, h2 { line-height: 1.2; margin: 0; letter-spacing: -.035em; text-wrap: balance }
+    h1 { font-size: clamp(2rem, 4vw, 3rem) }
+    h2 { font-size: 1.28rem }
+    p { margin: .6rem 0 1rem; color: #c1cfdf }
+    strong { color: #f0f6fc }
+    a { color: #82caff; text-underline-offset: .18em }
+    a:hover { color: white }
+    :focus-visible { outline: 3px solid #82caff; outline-offset: 4px }
+    .intro { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.2rem }
+    .intro img { width: 100%; border: 1px solid #34455a; border-radius: .8rem }
+    section { padding: 1.5rem 0; border-top: 1px solid #334053 }
+    .row { flex-wrap: wrap }
+    select, button, .open { font: inherit; border: 1px solid #41566e; border-radius: .6rem; padding: .5rem .75rem; min-height: 44px; cursor: pointer; background: #1b2b3c }
+    select, button { font-size: .9rem; color: #ddecff }
+    select:hover, button:hover { border-color: #82caff }
+    .open { display: inline-block; background: #74beff; color: #071726; font-weight: 650; text-decoration: none; border-radius: 2rem; padding-inline: 1.25rem }
+    .open:hover { color: #071726; background: #a4d5ff }
+    .command { margin: .7rem 0; background: #070e17; border: 1px solid #27394e; padding: .5rem .5rem .5rem 1rem; border-radius: .8rem }
+    code { font-size: .94rem; color: #c0e3ff; overflow-wrap: anywhere; user-select: all }
+    .command button { flex: none }
+    summary { cursor: pointer; color: #82caff; padding-block: .6rem }
+    html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"], html[data-os="sh"] .windows, html[data-os="win"] .unix { display: none }
+    @media (max-width: 700px) {
+      .intro { grid-template-columns: 1fr; gap: .5rem }
+      .command { align-items: flex-start; flex-direction: column; padding: .75rem }
+      .brand img { display: none }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="apps/web/src/assets/cryptotracer.webp" width="36" height="36" alt=""><b>Crypto<span>Tracer</span></b></div>
+    <select id="language" aria-label="Language / Langue"><option value="en">English</option><option value="fr">Français</option></select>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1 lang="en">Explore your first map</h1>
+        <h1 lang="fr">Explorez votre première carte</h1>
+        <p lang="en">Downloaded the source ZIP from GitHub? Follow the steps below to run CryptoTracer on this computer and explore the sample map.</p>
+        <p lang="fr">Vous avez téléchargé le ZIP des sources sur GitHub ? Suivez les étapes ci-dessous pour lancer CryptoTracer sur cet ordinateur et découvrir la carte de démonstration.</p>
+        <a href="#setup"><span lang="en">Start the installation</span><span lang="fr">Commencer l’installation</span> ↓</a>
+        <details>
+          <summary><span lang="en">Already have demo.html?</span><span lang="fr">Vous avez déjà demo.html ?</span></summary>
+          <p lang="en">Double-click that file to view the sample map offline without Docker. The GitHub source ZIP contains the code to build it. You can also use the built-in demo in step 3.</p>
+          <p lang="fr">Double-cliquez sur ce fichier pour explorer la carte hors ligne sans Docker. Le ZIP des sources GitHub contient le code qui permet de le générer. La démo intégrée est aussi accessible à l’étape 3.</p>
+        </details>
+      </div>
+      <img lang="fr" alt="Carte fictive des transferts autour de l’adresse racine" src="docs/images/demo-fr.png">
+      <img lang="en" alt="Sample transfer map around the root address" src="docs/images/demo-en.png">
+    </div>
+    <section id="setup">
+      <div class="row">
+        <h2 lang="en">1. Set up your own workspace</h2>
+        <h2 lang="fr">1. Préparez votre espace de travail</h2>
+        <select id="system" aria-label="Operating system / Système"><option value="sh">macOS / Linux</option><option value="win">Windows</option></select>
+      </div>
+      <p lang="en">Extract the entire ZIP first. <a href="https://docs.docker.com/compose/install/">Install and start Docker with Compose</a> 2.24 or newer. Keep Docker running while you use the app.</p>
+      <p lang="fr">Extrayez d’abord tout le ZIP. <a href="https://docs.docker.com/compose/install/">Installez et démarrez Docker avec Compose</a> 2.24 ou plus récent. Laissez Docker ouvert pendant l’utilisation.</p>
+      <div class="unix">
+        <p lang="en">On macOS, open Terminal, type <code>cd</code> followed by a space, drag the extracted folder into Terminal and press Enter. On Linux, right-click inside the folder and choose <strong>Open in Terminal</strong>.</p>
+        <p lang="fr">Sur Mac, ouvrez Terminal, tapez <code>cd</code> suivi d’un espace, glissez le dossier extrait dans Terminal et appuyez sur Entrée. Sur Linux, faites un clic droit dans le dossier puis choisissez <strong>Ouvrir dans un terminal</strong>.</p>
+      </div>
+      <div class="windows">
+        <p lang="en">In File Explorer, open the folder containing <code>compose.yaml</code>. Type <code>powershell</code> in its address bar and press Enter.</p>
+        <p lang="fr">Dans l’Explorateur de fichiers, ouvrez le dossier contenant <code>compose.yaml</code>. Tapez <code>powershell</code> dans la barre d’adresse et appuyez sur Entrée.</p>
+      </div>
+    </section>
+    <section>
+      <h2 lang="en">2. Start the services</h2>
+      <h2 lang="fr">2. Lancez les services</h2>
+      <p lang="en">Paste each command in the terminal and press Enter. Wait for it to finish. The first run downloads and builds the application and may take a few minutes.</p>
+      <p lang="fr">Collez chaque commande dans le terminal, appuyez sur Entrée et attendez la fin de son exécution. Le premier lancement télécharge et construit l’application. Cela peut prendre plusieurs minutes.</p>
+      <div class="command unix"><code>sh ./cryptotracer.sh start</code></div>
+      <div class="windows">
+        <strong lang="en">First installation only</strong><strong lang="fr">À la première installation uniquement</strong>
+        <div class="command"><code>docker compose -p gen-cryptotracer build console</code></div>
+        <strong lang="en">Every start</strong><strong lang="fr">À chaque démarrage</strong>
+        <div class="command"><code>docker compose -p gen-cryptotracer up -d --wait --no-build --no-recreate</code></div>
+      </div>
+    </section>
+    <section>
+      <h2 lang="en">3. Open the app and explore</h2>
+      <h2 lang="fr">3. Ouvrez l’application et explorez la carte</h2>
+      <p lang="en">After step 2 succeeds, the button opens the app at <code>http://127.0.0.1:18473/</code> on this computer. Use the address printed in the terminal if you changed the port.</p>
+      <p lang="fr">Une fois l’étape 2 terminée sans erreur, le bouton ouvre l’application sur cet ordinateur à l’adresse <code>http://127.0.0.1:18473/</code>. Si vous avez changé le port, utilisez l’adresse indiquée dans le terminal.</p>
+      <a class="open" href="http://127.0.0.1:18473/" target="_blank" rel="noopener"><span lang="en">Open CryptoTracer</span><span lang="fr">Ouvrir CryptoTracer</span> →</a>
+      <p lang="en"><strong>Try the demo.</strong> Choose <strong>Explore the demo</strong> on the home screen or in <strong>Open a project</strong>. Select the central dot, then <strong>Inspector → Assets</strong>. The sample balance is 0.25 ETH. Close the tab to return.</p>
+      <p lang="fr"><strong>Découvrir la démo.</strong> Cliquez sur <strong>Explorer la démo</strong> depuis l’accueil ou dans <strong>Ouvrir un projet</strong>. Sélectionnez le point central, puis <strong>Inspection → Actifs</strong>. Le solde fictif est de 0,25 ETH. Fermez l’onglet pour revenir à l’application.</p>
+      <p lang="en"><strong>Trace a public transaction.</strong> Choose <strong>Create a project</strong>, enter a name and confirm. Choose <strong>Add a primary node → Use the Bitcoin example → Trace → Bitcoin</strong>. Select a link to see its transaction.</p>
+      <p lang="fr"><strong>Explorer une transaction publique.</strong> Cliquez sur <strong>Créer un projet</strong>, donnez-lui un nom et validez. Choisissez <strong>Ajouter un nœud principal → Utiliser l’exemple Bitcoin → Tracer → Bitcoin</strong>. Cliquez sur un lien pour lire la transaction.</p>
+      <p lang="en">Live lookups send public identifiers to data providers. Never enter private keys or a recovery phrase.</p>
+      <p lang="fr">La collecte transmet les identifiants publics aux fournisseurs de données. Ne saisissez jamais de clé privée ni de phrase de récupération.</p>
+      <details>
+        <summary><span lang="en">The app won't open</span><span lang="fr">L’application ne s’ouvre pas</span></summary>
+        <p lang="en">Check that Docker is running. In the folder containing <code>compose.yaml</code>, run <code>docker compose -p gen-cryptotracer ps -a</code>. Wait for <code>console</code> and <code>database</code> to become healthy. If a service stopped, check the error in the terminal at step 2.</p>
+        <p lang="fr">Vérifiez que Docker fonctionne. Dans le dossier contenant <code>compose.yaml</code>, exécutez <code>docker compose -p gen-cryptotracer ps -a</code>. Attendez que <code>console</code> et <code>database</code> affichent <code>healthy</code>. Si un service s’est arrêté, vérifiez l’erreur dans le terminal de l’étape 2.</p>
+      </details>
+    </section>
+    <section>
+      <h2 lang="en">4. Stop and resume</h2>
+      <h2 lang="fr">4. Arrêtez et reprenez votre travail</h2>
+      <p lang="en">Closing the tab leaves collection running. Use this command to stop all four services and keep projects. Repeat step 2 to resume.</p>
+      <p lang="fr">La collecte continue si vous fermez l’onglet. Cette commande arrête les quatre services et conserve les projets. Pour les retrouver, reprenez à l’étape 2.</p>
+      <div class="command unix"><code>sh ./cryptotracer.sh stop</code></div>
+      <div class="command windows"><code>docker compose -p gen-cryptotracer stop</code></div>
+      <details>
+        <summary><span lang="en">Can't find a project?</span><span lang="fr">Votre projet a disparu ?</span></summary>
+        <p lang="en">Check the current database under <strong>Open a project</strong>. The Docker console on port 18473 uses PostgreSQL. A local Node.js session can open a different SQLite library. Restart the original mode. Keep the Docker volumes.</p>
+        <p lang="fr">Vérifiez la base active dans <strong>Ouvrir un projet</strong>. La console Docker sur le port 18473 utilise PostgreSQL. Une session locale avec Node.js peut ouvrir une autre bibliothèque SQLite. Relancez le mode d’origine et conservez les volumes Docker.</p>
+      </details>
+      <a href="https://github.com/ogen-technologies/gen-cryptotracer" target="_blank" rel="noopener"><span lang="en">Project and guides on GitHub</span><span lang="fr">Projet et guides sur GitHub</span> ↗</a>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const language = document.getElementById('language');
+    const system = document.getElementById('system');
+    language.value = navigator.language.startsWith('fr') ? 'fr' : 'en';
+    system.value = /Windows/.test(navigator.userAgent) ? 'win' : 'sh';
+    function refresh() {
+      root.lang = language.value;
+      root.dataset.os = system.value;
+      document.querySelectorAll('.command button').forEach(button => {
+        button.textContent = root.lang === 'fr' ? 'Copier' : 'Copy';
+      });
+    }
+    for (const command of document.querySelectorAll('.command')) {
+      const button = document.createElement('button');
+      const code = command.querySelector('code');
+      button.setAttribute('aria-live', 'polite');
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = root.lang === 'fr' ? 'Copié' : 'Copied';
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          button.textContent = /Macintosh/.test(navigator.userAgent) ? '⌘ C' : 'Ctrl + C';
+        }
+      };
+      command.append(button);
+    }
+    language.onchange = system.onchange = refresh;
+    refresh();
+  </script>
+</body>
+</html>

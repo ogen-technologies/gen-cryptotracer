@@ -1,0 +1,103 @@
+name: gen-cryptotracer
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+x-app: &application
+  build: .
+  pids_limit: 256
+  logging: *logging
+  volumes:
+    - storage-status:/run/tracer-storage:ro
+  image: gen-cryptotracer:v1.1.0
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-environment
+    NODE_ENV: production
+    TRACER_SINGLETON: "1"
+    TRACER_DB_PROBE: /run/tracer-storage/free-kib
+    DATABASE_URL: postgresql://tracer:tracer@database:5432/cryptotracer
+  depends_on:
+    database:
+      condition: service_healthy
+  restart: unless-stopped
+services:
+  database:
+    container_name: gen-cryptotracer-database-1
+    cpus: '${TRACER_DB_CPU:-2}'
+    mem_limit: '${TRACER_DB_MEMORY:-2g}'
+    pids_limit: 256
+    logging: *logging
+    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: cryptotracer
+      POSTGRES_USER: tracer
+      POSTGRES_PASSWORD: tracer
+    volumes:
+      - atlas-v3:/var/lib/postgresql/data
+      - storage-status:/run/tracer-storage
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          df -Pk "$$PGDATA" | awk 'END {print $$4}' > /run/tracer-storage/free.tmp
+          && mv /run/tracer-storage/free.tmp /run/tracer-storage/free-kib
+          && pg_isready -U tracer -d cryptotracer
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  console:
+    <<: *application
+    container_name: gen-cryptotracer-console-1
+    cpus: '${TRACER_CONSOLE_CPU:-1}'
+    mem_limit: '${TRACER_CONSOLE_MEMORY:-1g}'
+    environment:
+      <<: *app-environment
+      TRACER_EXPORT_DIR: /app/exports
+      BIND_HOST: 0.0.0.0
+      PORT: '4173'
+      TRACER_PUBLISHED_PORT: &web-port '${TRACER_WEB_PORT:-18473}'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4173/api/v1/health').then(r => r.json()).then(h => process.exit(h.status === 'ok' && h.database === 'pg' ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 12
+    volumes:
+      - exports-v3:/app/exports
+      - storage-status:/run/tracer-storage:ro
+    ports:
+      - target: 4173
+        published: *web-port
+        host_ip: 127.0.0.1
+  collecte:
+    <<: *application
+    container_name: gen-cryptotracer-collecte-1
+    cpus: '${TRACER_COLLECTE_CPU:-1}'
+    mem_limit: '${TRACER_COLLECTE_MEMORY:-1g}'
+    stop_grace_period: 2m
+    command: ['node', 'apps/server/worker.ts']
+  simulation:
+    <<: *application
+    container_name: gen-cryptotracer-simulation-1
+    cpus: '${TRACER_SIMULATION_CPU:-2}'
+    mem_limit: '${TRACER_SIMULATION_MEMORY:-2g}'
+    stop_grace_period: 1m
+    command: ['node', 'apps/server/simulation-worker.ts']
+volumes:
+  storage-status:
+    name: gen-cryptotracer_storage-status
+  exports-v3:
+    name: gen-cryptotracer_exports-v3
+  atlas-v3:
+    name: gen-cryptotracer_atlas-v3
+networks:
+  default:
+    name: gen-cryptotracer_default

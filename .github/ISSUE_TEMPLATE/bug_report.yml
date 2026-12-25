@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem with the atlas, collector or offline reader.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a synthetic project or a public transaction. Leave provider credentials, private notes, node tags and real case exports out of public attachments.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the commit, OS, browser and whether you used Docker or Node.js.
+    validations:
+      required: true

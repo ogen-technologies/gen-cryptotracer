@@ -1,0 +1,7 @@
+.case-cleanup { margin-top: 12px; border-top: 1px solid var(--line); }
+.cleanup-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--muted); }
+.cleanup-row > div { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.cleanup-row strong { color: var(--ink); overflow-wrap: anywhere; }
+.cleanup-row small, .cleanup-scope { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cleanup-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cleanup-progress progress { width: min(8rem, 100%); height: 6px; accent-color: var(--accent); }

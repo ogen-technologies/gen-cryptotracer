@@ -1,0 +1,185 @@
+/* A and B keep the same colors in the picker, directional ledger and activity. */
+.inspection-panel .pane-body:has(.pair-sheet) {
+  container: pair-pane / size;
+  scroll-padding-block-start: 185px;
+}
+.pair-sheet {
+  --side-a: var(--accent);
+  --side-b: #74d9be;
+  --hairline: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.pair-sheet :is(p,h3) { margin: 0; }
+.pair-sheet h3 { font-size: 13px; font-weight: 650; }
+.pair-sheet :is(small,code) { font-size: 11px; color: var(--muted); }
+.pair-sheet button { min-width: 0; font: inherit; overflow-wrap: anywhere; }
+.pair-sheet button:disabled { cursor: default; opacity: .58; }
+.pair-sheet button:hover:not(:disabled) { background: var(--hover); }
+.pair-sheet summary { cursor: pointer; }
+.pair-sheet :is(input,select) {
+  width: 100%; min-width: 0; height: 34px; padding: 5px 7px; color: var(--ink);
+  font: inherit; font-size: 12px; background: var(--field); border: var(--hairline); border-radius: 5px;
+}
+.pair-sheet .pair-link, .pair-sheet .pair-show-transfers {
+  display: inline-flex; gap: 5px; align-items: center; min-height: 28px; color: var(--accent);
+}
+.pair-header {
+  position: sticky; top: 0; z-index: 2; background: var(--paper); margin-inline: -14px;
+}
+.pair-header:is(.pair-editing,:has(details[open])) { position: relative; }
+.flow-endpoints { position: relative; padding: 4px 12px; }
+.flow-endpoint {
+  --letter: var(--side-a);
+  display: grid; align-items: center; grid-template-columns: 24px minmax(0,1fr) auto; gap: 5px;
+}
+.flow-endpoint[data-point="B"] { --letter: var(--side-b); }
+.point-letter {
+  display: grid; place-items: center; color: var(--letter); width: 23px; height: 23px;
+  background: color-mix(in srgb,var(--letter) 12%,transparent); font-size: 12px; border-radius: 50%;
+}
+.flow-identity { text-align: left; padding: 5px 4px; line-height: 1.25; border-radius: 4px; }
+.endpoint-name { display: flex; align-items: center; gap: 6px; }
+.endpoint-name strong, .flow-identity small, .pair-scope summary span, .flow-options strong {
+  display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.flow-identity small:has(code) { white-space: normal; }
+.endpoint-name svg { flex: none; color: var(--muted); }
+.flow-identity code { display: inline-block; margin-left: .4em; white-space: nowrap; }
+.flow-identity code.reveal { display: block; margin-left: 0; white-space: normal; }
+.point-actions, .pair-tools, .pair-export, .point-actions button, .pair-row {
+  display: flex; align-items: center; gap: 5px;
+}
+.point-actions { gap: 0; }
+.point-actions button, .pair-sheet .pair-swap {
+  justify-content: center; color: var(--muted); min-width: 28px; min-height: 32px; border-radius: 5px;
+}
+.pair-sheet .pair-swap { position: absolute; inset: 50% 11px auto auto; transform: translateY(-50%); }
+.pair-header:not(.pair-editing) .flow-endpoint { padding-right: 32px; }
+.pair-header:not(.pair-editing) .flow-endpoint + .flow-endpoint { border-top: var(--hairline); }
+.flow-endpoint.editing { padding-block: 9px; }
+.editing .point-actions button { padding: 0 5px; font-size: 12px; color: var(--accent); }
+.flow-options, .flow-endpoint > small { grid-column: 1/-1; }
+.flow-options { display: grid; gap: 1px; }
+.flow-options button {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  text-align: left; gap: 1px 5px; padding: 8px; border-bottom: var(--hairline);
+}
+.flow-options button span { color: var(--accent); font-size: 11px; }
+.flow-options small { grid-column: 1/-1; }
+.pair-tools { border-top: var(--hairline); padding-inline: 14px; align-items: flex-start; }
+.pair-scope { flex: 1; min-width: 0; }
+.pair-scope summary, .pair-sheet .pair-export {
+  display: flex; align-items: center; min-height: 34px; font-size: 12px; gap: 5px; color: var(--muted);
+  list-style: none; white-space: nowrap;
+}
+.pair-scope summary svg { flex: none; }
+.pair-scope[open] summary svg:last-child { transform: rotate(180deg); }
+.pair-scope summary span { color: var(--ink); margin-left: auto; }
+.pair-scope > div { font-size: 12px; display: grid; gap: 6px; padding-block: 5px; }
+.pair-scope label { display: grid; gap: 3px; }
+.pair-tools:has(details[open]) { display: block; }
+.pair-tools:has(details[open]) .pair-export { display: none; }
+.pair-sheet .pair-export { color: var(--accent); padding-inline: 4px; }
+.pair-header > p { padding: 4px 14px; }
+.pair-header .panel-sections { background: var(--field); }
+.pair-header .panel-sections [aria-selected=true] { color: var(--accent); }
+.pair-body { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); padding-top: 12px; }
+.pair-info, .pair-sheet .pair-info, .pair-notice, .pair-coverage, .pair-amounts > p {
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+}
+.pair-sheet .pair-notice { color: var(--gen-color-warning); }
+.pair-row, .pair-transaction header, .pair-history > small { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.flow-stats, .flow-directions, .pair-dates, .pair-accounting p, .common-pivots, .pair-filters {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 12px;
+}
+.flow-stats span, .pair-dates { font-size: 11px; color: var(--muted); }
+.flow-stats b { display: block; font-size: 20px; font-weight: 600; line-height: 1.16; color: var(--ink); }
+.flow-directions button { display: grid; align-content: start; text-align: left; }
+.flow-directions span { display: block; color: var(--muted); font-size: 11px; }
+.pair-ab { color: var(--side-a); }
+.pair-ba { color: var(--side-b); }
+.direction-track { margin-top: -6px; height: 3px; border-radius: 3px; overflow: hidden; background: var(--side-b); }
+.direction-track i { display: block; background: var(--side-a); height: 100%; }
+.pair-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.pair-kinds button, .common-pivots button {
+  display: flex; align-items: center; gap: 8px; min-height: 30px; border: var(--hairline);
+  padding: 3px 8px; font-size: 12px; border-radius: 5px;
+}
+.pair-kinds button b { color: var(--accent); }
+.pair-amounts { display: grid; gap: 6px; }
+.pair-ledger, .pair-ledger tbody { display: block; width: 100%; }
+.pair-ledger tr {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center;
+  gap: 6px 12px; border-top: var(--hairline); padding-block: 8px;
+}
+.pair-ledger th, .pair-ledger td { text-align: left; padding: 0; min-width: 0; border: 0; font-size: 13px; }
+.pair-ledger th button { text-align: left; max-width: 100%; }
+.pair-ledger td button { text-align: left; color: inherit; font-weight: 600; min-height: 24px; }
+.pair-ledger small { display: block; }
+.pair-ledger .pair-gross strong { font-size: 15px; }
+.pair-accounting { grid-column: 1/-1; font-size: 11px; color: var(--muted); }
+.pair-accounting b { color: var(--ink); font-weight: 500; }
+.pair-accounting summary { padding-top: 6px; }
+.pair-dates time { display: block; color: var(--ink); }
+.pair-bitcoin, .flow-btc { display: grid; gap: 5px; }
+.btc-receipt { padding-block: 8px; border-bottom: var(--hairline); }
+.flow-btc button { color: var(--accent); text-align: left; padding-block: 6px; }
+.pair-filters { gap: 6px; }
+.pair-filters input:nth-child(3) { grid-column: 1/-1; }
+.pair-bins { display: flex; gap: 1px; align-items: end; height: 44px; margin-bottom: 4px; }
+.pair-bins button { display: flex; align-items: end; flex: 1; height: 100%; padding: 0; }
+.pair-bins i { width: 100%; background: var(--accent); border-radius: 1px 1px 0 0; }
+.pair-bins button[aria-pressed=true] i { background: var(--side-b); }
+.pair-bins button:disabled i { background: var(--muted); }
+.pair-transaction { padding-block: 8px; border-top: var(--hairline); }
+.pair-transaction header { font-size: 11px; color: var(--muted); }
+.pair-proof {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,auto); gap: 2px 6px; width: 100%;
+  padding: 7px 0; text-align: left; line-height: 1.4;
+}
+.pair-proof small { grid-column: 1/-1; }
+.pair-proof strong { text-align: right; color: var(--accent); font-weight: 550; }
+.pair-proof + .pair-proof { border-top: var(--hairline); }
+.common-node { display: grid; gap: 5px; padding-block: 10px; border-top: var(--hairline); }
+.common-node .pair-row { font-size: 12px; }
+.common-node > .pair-row strong { font-size: 14px; }
+.pair-pattern { padding: 8px 10px; background: var(--field); border-inline-start: 2px solid var(--accent); }
+.pair-pattern .pair-row b { color: var(--side-b); }
+.common-pivots button { justify-content: center; color: var(--accent); }
+.pair-sheet .record-pager, .pair-sheet .record-pager button { color: var(--ink); border-color: var(--line); }
+@container pair-pane (min-width: 525px) {
+  .flow-endpoints { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 42px; }
+  .pair-header:not(.pair-editing) .flow-endpoint { padding-right: 0; }
+  .pair-header:not(.pair-editing) .flow-endpoint + .flow-endpoint { border-top: none; }
+  .pair-sheet .pair-swap { right: 50%; transform: translate(50%,-50%) rotate(90deg); }
+  .pair-editing .flow-endpoints { display: block; }
+  .flow-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pair-ledger tr { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .pair-accounting p { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pair-filters { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .pair-filters input:nth-child(3) { grid-column: span 2; }
+}
+@container pair-pane (max-width: 337px) {
+  .point-actions button { min-width: 25px; }
+  .pair-sheet .pair-export { font-size: 0; gap: 0; }
+  .pair-scope summary { gap: 3px; }
+  .flow-endpoint.editing { grid-template-columns: 24px minmax(0,1fr); }
+  .editing .point-actions { grid-column: 2; }
+  .pair-ledger tr, .flow-stats, .flow-directions, .pair-dates, .pair-accounting p { column-gap: 6px; }
+  .pair-proof { grid-template-columns: minmax(0,1fr); }
+  .pair-proof strong { text-align: left; }
+}
+@container pair-pane (max-height: 390px) {
+  .pair-header { position: relative; }
+  .pair-header:not(.pair-editing) .flow-identity small { display: none; }
+}
+@container pair-pane (max-height: 495px) {
+  .pair-body { gap: 8px; padding-top: 8px; }
+  .pair-body:has(.pair-ledger) .flow-stats { order: -2; }
+  .pair-amounts:has(.pair-ledger) { order: -1; }
+  .pair-ledger tr { padding-block: 4px; gap: 3px 8px; }
+}
+@media (pointer:coarse) {
+  .point-actions button, .pair-sheet .pair-swap { min-height: 36px; }
+}

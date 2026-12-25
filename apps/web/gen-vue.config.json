@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/@ogen-technologies/gen-vue/dist/schema/gen-vue.schema.json",
+  "version": 2,
+  "sourceDirectory": "src",
+  "activitiesDirectory": "src/activities",
+  "providersDirectory": "src/providers"
+}

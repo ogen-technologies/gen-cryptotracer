@@ -1,0 +1,85 @@
+{
+  "tx": {
+    "raw_data": {
+      "ref_block_bytes": "355c",
+      "ref_block_hash": "0bd6fe62c7e95602",
+      "expiration": 1795349607000,
+      "contract": [
+        {
+          "parameter": {
+            "value": {
+              "owner_address": "41ca7bc39bbafd529a4b9c4b85f36ed3ed7ce94af0",
+              "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "data": "a9059cbb0000000000000000000000009138c52c81d3112f8a480b83641262a661f7f01200000000000000000000000000000000000000000000000000000000023e17d2"
+            },
+            "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+          },
+          "type": "TriggerSmartContract"
+        }
+      ],
+      "timestamp": 1795349549578,
+      "fee_limit": 40000000
+    },
+    "signature": [
+      "5cfc88afd186e0d6be7ab23b324c172bb1ca09d13c887a8b51f6eb813fbbabe7460648abbb47585b06414808f2355c0cf3d9ce6e4b4763f6659161357e401de701"
+    ],
+    "ret": [
+      {
+        "contractRet": "SUCCESS"
+      }
+    ],
+    "raw_data_hex": "0a02355c22080bd6fe62c7e9560240d8e4b399a0345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541ca7bc39bbafd529a4b9c4b85f36ed3ed7ce94af0121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb0000000000000000000000009138c52c81d3112f8a480b83641262a661f7f01200000000000000000000000000000000000000000000000000000000023e17d2708aa4b099a034900180b48913",
+    "txID": "0a8b5ba0c1b719a139fd7bda7b7fdfa792f551ea08c64e6af06b8ab804506472"
+  },
+  "info": {
+    "id": "0a8b5ba0c1b719a139fd7bda7b7fdfa792f551ea08c64e6af06b8ab804506472",
+    "fee": 13373400,
+    "blockNumber": 88225136,
+    "blockTimeStamp": 1795349553000,
+    "contractResult": [
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+    "receipt": {
+      "energy_fee": 13028400,
+      "origin_energy_usage": 1,
+      "energy_usage_total": 130285,
+      "net_fee": 345000,
+      "result": "SUCCESS",
+      "energy_penalty_total": 100635
+    },
+    "log": [
+      {
+        "address": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+        "topics": [
+          "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "000000000000000000000000ca7bc39bbafd529a4b9c4b85f36ed3ed7ce94af0",
+          "0000000000000000000000009138c52c81d3112f8a480b83641262a661f7f012"
+        ],
+        "data": "00000000000000000000000000000000000000000000000000000000023e17d2"
+      }
+    ]
+  },
+  "header": {
+    "blockID": "00000000054235703d9d8bbe065f6517ecfafbe3318a8374a12dbc4b5fbcdc3e",
+    "block_header": {
+      "raw_data": {
+        "timestamp": 1795349553000,
+        "txTrieRoot": "6e6b7c8092623230a79adac9dd09aac5329d51a06eb2114af4dcb3bc64cbe523",
+        "parentHash": "000000000542356f39aedec80138faf592f6add3a34e55bd1e22d0bf42e3cf8d",
+        "number": 88225136,
+        "witness_address": "419a96c8003a1e3a6866c08acff9f629e2a6ef062b",
+        "version": 39
+      },
+      "witness_signature": "0dd41466a2d0ee394011186c9e2fbc969479cb48559830f5f61a227bb546f3e4567adf8d191941aa5b7f90c73191b8babdd32dedf22d639e69c4bb742e56a85c00"
+    }
+  },
+  "orderedTxIds": [
+    "b069fdf4a551b3a14774bb36664a88a36b835088e99e26d168031ad416ac8475",
+    "356404a6579996be9c1d575439a258b5a4a1c7ae143d98cd290fb235fd1f30cc",
+    "4e667082cc462adb4f7886d94002f7c975bb1678ae9fb57d7d8bb36fc1a8aed6",
+    "fe8cee1598202f809a7ad331bbab912d05fe73d5d8e123808d24f112eff53cf6",
+    "3c412faed798471ffba99fdf567753dc40f74268a90dff2fde050a14894fd05a",
+    "0a8b5ba0c1b719a139fd7bda7b7fdfa792f551ea08c64e6af06b8ab804506472"
+  ]
+}

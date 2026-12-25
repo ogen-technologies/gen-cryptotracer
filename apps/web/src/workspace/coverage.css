@@ -1,0 +1,242 @@
+.cv-status {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 12px;
+}
+.cv-status > div {
+  min-width: 0;
+}
+.cv-status p {
+  color: var(--ink);
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+.cv-status > button,
+.cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.cv-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.cv-metrics > div {
+  padding: 9px 8px 10px 0;
+}
+.cv-metrics dt,
+.cv-muted,
+.cv-last,
+.cv-facts dt,
+.cv-row small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cv-metrics dd {
+  margin: 5px 0 0;
+  font:
+    550 20px/1.2 'IBM Plex Mono',
+    monospace;
+  overflow-wrap: anywhere;
+}
+.cv-active-metric dd { color: var(--ink); }
+.cv-active-metric[data-busy=true] dd { color: var(--gen-color-success); }
+.cv-last {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.cv-ready { flex-basis: 100%; }
+.cv-ready strong { color: var(--ink); font-family: var(--mono); }
+.cv-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.cv-section {
+  padding: 14px 0 4px;
+}
+.cv-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.cv-section h3 span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: 5px;
+}
+.cv-facts {
+  margin: 0;
+}
+.cv-facts > div,
+.cv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.cv-facts dd {
+  margin: 0;
+  font-size: 13px;
+}
+.cv-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.cv-row strong,
+.cv-row small,
+.cv-row code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cv-row strong {
+  font-size: 13px;
+}
+.cv-row code,
+.cv-row small {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.cv-link {
+  padding: 4px 2px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.exploration-view {
+  height: 100%;
+  min-height: 0;
+}
+.exploration-panel { background: var(--paper); overflow: hidden; }
+.cv-content { padding: 12px 15px 18px; }
+.cv-state { font-size: 12px; }
+.exploration-panel .cv-state .status {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.exploration-panel .cv-status button {
+  margin-top: 10px;
+}
+.cv-mode,
+.initial-scope {
+  border: 0;
+  padding: 0;
+  margin: 6px 0;
+}
+.cv-mode legend,
+.initial-scope legend,
+.cv-processes summary {
+  font-weight: 650;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.cv-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.cv-switch button {
+  flex: 1;
+  padding: 7px;
+  color: var(--muted);
+}
+.cv-switch [aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 4px;
+}
+.cv-switch button[aria-busy='true'] {
+  color: var(--accent);
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  border-radius: 4px;
+}
+.cv-mode .cv-muted { margin-top: 6px; }
+.cv-processes summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+.cv-facts dd {
+  text-align: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cv-content .exploration-form {
+  padding-top: 14px;
+}
+.cv-content .exploration-form > :is(form, section) + :is(form, section) {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.exploration-panel .extend-check {
+  margin-block: 10px;
+}
+.branch-command .depth-field {
+  margin-block: 5px;
+}
+.branch-command input[type='number'] {
+  max-width: 7rem;
+}
+.cv-content .cv-row {
+  flex-wrap: wrap;
+}
+.initial-scope label:has(input[type='radio']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.initial-scope input[type='radio'] {
+  width: auto;
+}
+@media (max-width: 880px) {
+  .atlas-workspace .dock.exploration-dock {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .exploration-dock .exploration-panel {
+    border: 0;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+}
+.sim-hints {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.scenario-mandate {
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+.scenario-mandate label:has(input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.scenario-mandate input[type='checkbox'] {
+  width: auto;
+}

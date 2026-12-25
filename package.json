@@ -1,0 +1,62 @@
+{
+  "name": "gen-cryptotracer",
+  "version": "1.1.0",
+  "description": "A local blockchain investigation atlas with recursive tracing, receipt-level evidence and offline case sharing.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ogen-technologies/gen-cryptotracer.git"
+  },
+  "bugs": "https://github.com/ogen-technologies/gen-cryptotracer/issues",
+  "homepage": "https://github.com/ogen-technologies/gen-cryptotracer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env apps/server/launch.ts dev",
+    "build": "tsc --noEmit && vue-tsc --noEmit -p apps/web/tsconfig.json && vite build --config apps/web/vite.config.ts && npm run build:reader",
+    "build:reader": "node apps/web/portable-build.mjs && node scripts/build-demo.ts",
+    "release:prepare": "npm run build && node scripts/prepare-release.ts",
+    "start": "node --env-file-if-exists=.env apps/server/launch.ts",
+    "stop": "sh ./cryptotracer.sh stop",
+    "start:local": "node --env-file-if-exists=.env apps/server/launch.ts local",
+    "console": "node --env-file-if-exists=.env apps/server/main.ts",
+    "bench:simulation": "node tests/simulation-bench.ts",
+    "simulation": "node --env-file-if-exists=.env apps/server/simulation-worker.ts",
+    "worker": "node --env-file-if-exists=.env apps/server/worker.ts",
+    "exploration:pause": "node --env-file-if-exists=.env apps/server/pause-explorations.ts",
+    "test": "node --env-file=tests/storage.env --test --test-concurrency=3 tests/*.test.ts",
+    "pretest": "npm run build",
+    "bench:dispatch": "node --env-file=tests/storage.env tests/dispatch-bench.ts",
+    "bench:atlas": "node tests/atlas-bench.ts",
+    "bench:zip64": "node tests/atlas-zip64-bench.ts",
+    "predev": "npm run build:reader",
+    "stack:up": "sh scripts/stack.sh",
+    "storage:compact": "node --env-file-if-exists=.env apps/server/storage/compact.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/base": "2.2.0",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@ogen-technologies/gen-vue": "file:vendor/gen-vue/gen-vue-2.0.0.tgz",
+    "@sqlite.org/sqlite-wasm": "3.54.1-build1",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8",
+    "vue": "3.5.44",
+    "vue-router": "4.6.4"
+  }
+}
